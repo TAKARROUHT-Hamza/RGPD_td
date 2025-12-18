@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensibilisation RGPD & Loi Informatique et Libertés | Guide Collaborateur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2d5a87;
+            --accent: #e63946;
+            --accent-light: #ff6b6b;
+            --gold: #d4a853;
+            --success: #2d9a6e;
+            --warning: #f4a261;
+            --bg-light: #f8f9fa;
+            --bg-cream: #fdfbf7;
+            --text-dark: #1a1a2e;
+            --text-muted: #6c757d;
+            --border: #e9ecef;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 30px 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.85);
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 30px;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .toc h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.3s;
+        }
+
+        .toc-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .toc-number {
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .toc-item:hover .toc-number {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Article Sections */
+        .article-section {
+            margin-bottom: 70px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .article-content {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .article-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin: 30px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .article-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .article-content p {
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .article-content ul, .article-content ol {
+            margin: 15px 0 15px 20px;
+        }
+
+        .article-content li {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-card.warning {
+            background: #fff3e6;
+            border-left-color: var(--warning);
+        }
+
+        .info-card.danger {
+            background: #ffe6e8;
+            border-left-color: var(--accent);
+        }
+
+        .info-card.success {
+            background: #e6f4ed;
+            border-left-color: var(--success);
+        }
+
+        .info-card-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Principes Grid */
+        .principes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .principe-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .principe-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .principe-card h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .principe-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Droits List */
+        .droits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .droit-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .droit-item:hover {
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .droit-number {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .droit-content h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .droit-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Sanctions Box */
+        .sanctions-box {
+            background: linear-gradient(135deg, var(--accent) 0%, #c92a37 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 35px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .sanctions-box h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .sanctions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .sanction-item {
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .sanction-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .sanction-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Les 7 Péchés Section */
+        .peches-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            color: white;
+        }
+
+        .peches-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .peches-section > p {
+            text-align: center;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .peches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .peche-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .peche-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .peche-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .peche-emoji {
+            font-size: 2.5rem;
+        }
+
+        .peche-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+
+        .peche-info span {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .peche-phrase {
+            font-style: italic;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            padding: 12px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .peche-stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .peche-stat-bar {
+            flex: 1;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .peche-stat-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--gold);
+        }
+
+        .quiz-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .quiz-section > p {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .quiz-question {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-question h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .quiz-question h4 span {
+            background: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 12px 18px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: rgba(30, 58, 95, 0.05);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: #e6f4ed;
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--accent);
+            background: #ffe6e8;
+        }
+
+        .quiz-answer {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--success);
+            font-size: 0.9rem;
+        }
+
+        .quiz-answer.show {
+            display: block;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .resource-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .resource-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .resource-card h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .resource-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Case Studies */
+        .case-study {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .case-study-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .case-study-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .case-study-tag {
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .case-study-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .case-study-item h5 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .case-study-item p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-content p {
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .footer-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.15);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .article-content {
+                padding: 25px;
+            }
+
+            .peches-section {
+                padding: 30px 20px;
+            }
+
+            .quiz-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span>RGPD</span>
+                Guide de Sensibilisation
+            </a>
+            <ul class="nav-links">
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#principes">Principes</a></li>
+                <li><a href="#droits">Droits</a></li>
+                <li><a href="#obligations">Obligations</a></li>
+                <li><a href="#peches">7 Péchés</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">📚 Formation obligatoire</div>
+            <h1>Sensibilisation au RGPD et à la Loi Informatique & Libertés</h1>
+            <p>Protéger les données personnelles n'est pas qu'une obligation légale, c'est une responsabilité partagée par chaque collaborateur.</p>
+            <div class="hero-cta">
+                <a href="#introduction" class="btn btn-primary">
+                    📖 Commencer la lecture
+                </a>
+                <a href="#quiz" class="btn btn-secondary">
+                    🎯 Tester mes connaissances
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>📋 Sommaire</h2>
+            <div class="toc-grid">
+                <a href="#introduction" class="toc-item">
+                    <div class="toc-number">1</div>
+                    Introduction au RGPD
+                </a>
+                <a href="#principes" class="toc-item">
+                    <div class="toc-number">2</div>
+                    Principes fondamentaux
+                </a>
+                <a href="#droits" class="toc-item">
+                    <div class="toc-number">3</div>
+                    Droits des individus
+                </a>
+                <a href="#obligations" class="toc-item">
+                    <div class="toc-number">4</div>
+                    Obligations des organisations
+                </a>
+                <a href="#securite" class="toc-item">
+                    <div class="toc-number">5</div>
+                    Sécurité des données
+                </a>
+                <a href="#transferts" class="toc-item">
+                    <div class="toc-number">6</div>
+                    Transferts hors UE
+                </a>
+                <a href="#gouvernance" class="toc-item">
+                    <div class="toc-number">7</div>
+                    Responsabilité & Gouvernance
+                </a>
+                <a href="#cas-pratiques" class="toc-item">
+                    <div class="toc-number">8</div>
+                    Cas pratiques
+                </a>
+                <a href="#ressources" class="toc-item">
+                    <div class="toc-number">9</div>
+                    Ressources
+                </a>
+            </div>
+        </div>
+
+        <!-- Section 1: Introduction -->
+        <section id="introduction" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">🏛️</div>
+                <div>
+                    <h2>Introduction au RGPD</h2>
+                    <p>Comprendre le cadre réglementaire européen de protection des données</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <h3>📌 Qu'est-ce que le RGPD ?</h3>
+                <p>Le <strong>Règlement Général sur la Protection des Données</strong> (RGPD) est un règlement européen entré en application le <strong>25 mai 2018</strong>. Il encadre le traitement des données personnelles sur le territoire de l'Union européenne.</p>
+                <p>En France, il s'articule avec la <strong>Loi Informatique et Libertés</strong> (Loi I&L) du 6 janvier 1978, modifiée en 2018 pour intégrer les dispositions du RGPD.</p>
+
+                <div class="info-card">
+                    <div class="info-card-title">💡 Définition : Donnée personnelle</div>
+                    <p>Toute information se rapportant à une personne physique identifiée ou identifiable : nom, email, adresse IP, numéro de téléphone, photo, données de localisation, identifiant en ligne...</p>
+                </div>
+
+                <h3>📌 Pourquoi est-il important ?</h3>
+                <ul>
+                    <li><strong>Protection des citoyens</strong> : renforcer les droits des personnes sur leurs données</li>
+                    <li><strong>Responsabilisation des entreprises</strong> : obligation de prouver sa conformité</li>
+                    <li><strong>Harmonisation européenne</strong> : un cadre unique pour les 27 États membres</li>
+                    <li><strong>Sanctions dissuasives</strong> : amendes pouvant atteindre 4% du CA mondial</li>
+                </ul>
+
+                <h3>📌 Quelles entreprises sont concernées ?</h3>
+                <p><strong>Toutes les organisations</strong>, quelle que soit leur taille ou leur secteur d'activité, dès lors qu'elles :</p>
+                <ul>
+                    <li>Sont établies sur le territoire de l'UE</li>
+                    <li>Traitent des données de résidents européens (même si établies hors UE)</li>
+                    <li>Offrent des biens ou services à des personnes dans l'UE</li>
+                </ul>
+
+                <div class="info-card warning">
+                    <div class="info-card-title">⚠️ Important</div>
+                    <p>Le RGPD s'applique aussi aux sous-traitants ! Si vous manipulez des données pour le compte d'un client, vous êtes concerné.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Principes fondamentaux -->
+        <section id="principes" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">⚖️</div>
+                <div>
+                    <h2>Principes fondamentaux du RGPD</h2>
+                    <p>Les 6 piliers qui encadrent tout traitement de données personnelles</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <p>Le RGPD repose sur six principes fondamentaux que tout traitement de données doit respecter :</p>
+
+                <div class="principes-grid">
+                    <div class="principe-card">
+                        <h4>1️⃣ Licéité, loyauté, transparence</h4>
+                        <p>Les données doivent être traitées de manière légale, loyale et transparente vis-à-vis de la personne concernée.</p>
+                    </div>
+                    <div class="principe-card">
+                        <h4>2️⃣ Limitation des finalités</h4>
+                        <p>Les données sont collectées pour des finalités déterminées, explicites et légitimes, et ne peuvent être traitées ultérieurement de manière incompatible.</p>
+                    </div>
+                    <div class="principe-card">
+                        <h4>3️⃣ Minimisation des données</h4>
+                        <p>Seules les données adéquates, pertinentes et limitées à ce qui est nécessaire doivent être collectées.</p>
+                    </div>
+                    <div class="principe-card">
+                        <h4>4️⃣ Exactitude</h4>
+                        <p>Les données doivent être exactes et, si nécessaire, tenues à jour. Les données inexactes doivent être rectifiées ou supprimées.</p>
+                    </div>
+                    <div class="principe-card">
+                        <h4>5️⃣ Limitation de conservation</h4>
+                        <p>Les données ne doivent pas être conservées plus longtemps que nécessaire au regard des finalités pour lesquelles elles sont traitées.</p>
+                    </div>
+                    <div class="principe-card">
+                        <h4>6️⃣ Intégrité et confidentialité</h4>
+                        <p>Les données doivent être traitées de façon à garantir une sécurité appropriée, y compris la protection contre le traitement non autorisé.</p>
+                    </div>
+                </div>
+
+                <div class="info-card success">
+                    <div class="info-card-title">✅ Principe d'accountability</div>
+                    <p>Le responsable de traitement doit être en mesure de <strong>démontrer</strong> sa conformité à ces principes. Ce n'est plus à la CNIL de prouver la non-conformité, mais à l'entreprise de prouver qu'elle respecte le RGPD.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Droits des individus -->
+        <section id="droits" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">👤</div>
+                <div>
+                    <h2>Droits des individus</h2>
+                    <p>Les 7 droits fondamentaux accordés aux personnes concernées</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <p>Le RGPD confère aux personnes physiques des droits renforcés sur leurs données personnelles :</p>
+
+                <div class="droits-list">
+                    <div class="droit-item">
+                        <div class="droit-number">1</div>
+                        <div class="droit-content">
+                            <h4>Droit d'accès</h4>
+                            <p>Obtenir la confirmation que des données sont traitées et accéder à ces données ainsi qu'à des informations sur le traitement.</p>
+                        </div>
+                    </div>
+                    <div class="droit-item">
+                        <div class="droit-number">2</div>
+                        <div class="droit-content">
+                            <h4>Droit de rectification</h4>
+                            <p>Faire corriger des données inexactes ou compléter des données incomplètes.</p>
+                        </div>
+                    </div>
+                    <div class="droit-item">
+                        <div class="droit-number">3</div>
+                        <div class="droit-content">
+                            <h4>Droit à l'effacement ("droit à l'oubli")</h4>
+                            <p>Obtenir l'effacement de ses données dans certains cas (retrait du consentement, données non nécessaires, traitement illicite...).</p>
+                        </div>
+                    </div>
+                    <div class="droit-item">
+                        <div class="droit-number">4</div>
+                        <div class="droit-content">
+                            <h4>Droit à la limitation du traitement</h4>
+                            <p>Geler temporairement l'utilisation de certaines données, par exemple pendant la vérification de leur exactitude.</p>
+                        </div>
+                    </div>
+                    <div class="droit-item">
+                        <div class="droit-number">5</div>
+                        <div class="droit-content">
+                            <h4>Droit à la portabilité</h4>
+                            <p>Récupérer ses données dans un format structuré et les transmettre à un autre responsable de traitement.</p>
+                        </div>
+                    </div>
+                    <div class="droit-item">
+                        <div class="droit-number">6</div>
+                        <div class="droit-content">
+                            <h4>Droit d'opposition</h4>
+                            <p>S'opposer à tout moment au traitement de ses données, notamment à des fins de prospection commerciale.</p>
+                        </div>
+                    </div>
+                    <div class="droit-item">
+                        <div class="droit-number">7</div>
+                        <div class="droit-content">
+                            <h4>Droits relatifs aux décisions automatisées</h4>
+                            <p>Ne pas faire l'objet d'une décision fondée exclusivement sur un traitement automatisé produisant des effets juridiques.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-title">⏱️ Délais de réponse</div>
+                    <p>L'entreprise dispose d'<strong>1 mois maximum</strong> pour répondre à une demande d'exercice de droits. Ce délai peut être prolongé de 2 mois pour les demandes complexes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Obligations -->
+        <section id="obligations" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">📋</div>
+                <div>
+                    <h2>Obligations des organisations</h2>
+                    <p>Les mesures concrètes à mettre en place pour être conforme</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <h3>📌 1. Registre des activités de traitement</h3>
+                <p>Chaque organisation doit tenir un <strong>registre documentant tous les traitements</strong> de données personnelles effectués. Ce registre doit contenir :</p>
+                <ul>
+                    <li>Les finalités du traitement</li>
+                    <li>Les catégories de données et de personnes concernées</li>
+                    <li>Les destinataires des données</li>
+                    <li>Les durées de conservation</li>
+                    <li>Les mesures de sécurité mises en place</li>
+                </ul>
+
+                <h3>📌 2. Notification des violations de données</h3>
+                <p>En cas de violation de données personnelles :</p>
+                <ul>
+                    <li><strong>72 heures</strong> pour notifier la CNIL</li>
+                    <li>Information des personnes concernées si risque élevé</li>
+                    <li>Documentation de toutes les violations (même mineures)</li>
+                </ul>
+
+                <div class="info-card danger">
+                    <div class="info-card-title">🚨 Qu'est-ce qu'une violation de données ?</div>
+                    <p>Toute atteinte à la sécurité entraînant la destruction, la perte, l'altération, la divulgation non autorisée de données personnelles : email envoyé au mauvais destinataire, piratage, perte d'une clé USB...</p>
+                </div>
+
+                <h3>📌 3. Analyse d'Impact (AIPD)</h3>
+                <p>Une <strong>Analyse d'Impact relative à la Protection des Données</strong> est obligatoire pour les traitements susceptibles d'engendrer un risque élevé pour les droits et libertés des personnes :</p>
+                <ul>
+                    <li>Évaluation systématique et approfondie (profilage)</li>
+                    <li>Traitement à grande échelle de données sensibles</li>
+                    <li>Surveillance systématique à grande échelle</li>
+                </ul>
+
+                <h3>📌 4. Délégué à la Protection des Données (DPO)</h3>
+                <p>La désignation d'un DPO est obligatoire pour :</p>
+                <ul>
+                    <li>Les autorités et organismes publics</li>
+                    <li>Les organisations effectuant un suivi régulier et systématique à grande échelle</li>
+                    <li>Les organisations traitant des données sensibles à grande échelle</li>
+                </ul>
+
+                <div class="sanctions-box">
+                    <h4>⚠️ Sanctions encourues</h4>
+                    <p>Le non-respect du RGPD peut entraîner des sanctions financières significatives :</p>
+                    <div class="sanctions-grid">
+                        <div class="sanction-item">
+                            <div class="sanction-amount">20 M€</div>
+                            <div class="sanction-label">ou 4% du CA mondial</div>
+                        </div>
+                        <div class="sanction-item">
+                            <div class="sanction-amount">10 M€</div>
+                            <div class="sanction-label">ou 2% du CA mondial</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Sécurité -->
+        <section id="securite" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">🔒</div>
+                <div>
+                    <h2>Sécurité des données</h2>
+                    <p>Mesures techniques et organisationnelles pour protéger les données</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <h3>📌 Mesures techniques</h3>
+                <ul>
+                    <li><strong>Chiffrement</strong> des données sensibles (au repos et en transit)</li>
+                    <li><strong>Pseudonymisation</strong> et anonymisation quand possible</li>
+                    <li><strong>Contrôle des accès</strong> : authentification forte, gestion des droits</li>
+                    <li><strong>Sauvegardes</strong> régulières et testées</li>
+                    <li><strong>Pare-feu, antivirus</strong> et systèmes de détection d'intrusion</li>
+                    <li><strong>Mises à jour</strong> régulières des systèmes</li>
+                </ul>
+
+                <h3>📌 Mesures organisationnelles</h3>
+                <ul>
+                    <li><strong>Politique de sécurité</strong> documentée et diffusée</li>
+                    <li><strong>Formation et sensibilisation</strong> des collaborateurs</li>
+                    <li><strong>Procédures de gestion des incidents</strong></li>
+                    <li><strong>Audits réguliers</strong> de conformité</li>
+                    <li><strong>Clauses contractuelles</strong> avec les sous-traitants</li>
+                </ul>
+
+                <div class="info-card success">
+                    <div class="info-card-title">✅ Bonnes pratiques au quotidien</div>
+                    <ul>
+                        <li>Verrouiller son poste en quittant son bureau</li>
+                        <li>Utiliser des mots de passe robustes et uniques</li>
+                        <li>Ne pas ouvrir les pièces jointes suspectes</li>
+                        <li>Chiffrer les clés USB contenant des données sensibles</li>
+                        <li>Vérifier les destinataires avant d'envoyer un email</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Transferts -->
+        <section id="transferts" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">🌍</div>
+                <div>
+                    <h2>Transferts de données hors UE</h2>
+                    <p>Encadrement des flux de données vers les pays tiers</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <p>Le transfert de données personnelles vers un pays situé hors de l'Union européenne est strictement encadré. Il n'est possible que si :</p>
+
+                <h3>📌 Décision d'adéquation</h3>
+                <p>Le pays destinataire bénéficie d'une décision d'adéquation de la Commission européenne (niveau de protection équivalent à l'UE).</p>
+
+                <h3>📌 Garanties appropriées</h3>
+                <ul>
+                    <li><strong>Clauses contractuelles types</strong> (CCT) adoptées par la Commission</li>
+                    <li><strong>Règles d'entreprise contraignantes</strong> (BCR) pour les groupes</li>
+                    <li><strong>Certification</strong> ou code de conduite approuvé</li>
+                </ul>
+
+                <h3>📌 Dérogations spécifiques</h3>
+                <p>En l'absence de garanties, le transfert est possible dans des cas limités : consentement explicite, exécution d'un contrat, motifs importants d'intérêt public...</p>
+
+                <div class="info-card warning">
+                    <div class="info-card-title">⚠️ Cas des États-Unis</div>
+                    <p>Suite à l'invalidation du Privacy Shield, les transferts vers les USA nécessitent des garanties renforcées. Le nouveau Data Privacy Framework (2023) permet les transferts vers les entreprises américaines certifiées.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Gouvernance -->
+        <section id="gouvernance" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">🏢</div>
+                <div>
+                    <h2>Responsabilité et gouvernance</h2>
+                    <p>Le rôle de chacun dans la protection des données</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <h3>📌 Rôle de chaque employé</h3>
+                <p>La protection des données est <strong>l'affaire de tous</strong>. Chaque collaborateur doit :</p>
+                <ul>
+                    <li>Connaître les règles de base du RGPD</li>
+                    <li>Appliquer les procédures internes de protection des données</li>
+                    <li>Signaler immédiatement tout incident ou violation</li>
+                    <li>Participer aux formations de sensibilisation</li>
+                    <li>Poser des questions en cas de doute</li>
+                </ul>
+
+                <h3>📌 Documentation et preuve de conformité</h3>
+                <p>L'entreprise doit pouvoir démontrer sa conformité à tout moment :</p>
+                <ul>
+                    <li>Registre des traitements à jour</li>
+                    <li>Politiques et procédures documentées</li>
+                    <li>Preuves de consentement</li>
+                    <li>Analyses d'impact réalisées</li>
+                    <li>Contrats avec les sous-traitants</li>
+                    <li>Historique des formations dispensées</li>
+                </ul>
+
+                <div class="info-card">
+                    <div class="info-card-title">👤 Votre interlocuteur : le DPO</div>
+                    <p>En cas de doute ou de question sur la protection des données, contactez le Délégué à la Protection des Données de votre organisation. Il est là pour vous accompagner !</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Cas pratiques -->
+        <section id="cas-pratiques" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">📚</div>
+                <div>
+                    <h2>Exemples pratiques et études de cas</h2>
+                    <p>Apprendre des erreurs des autres pour ne pas les reproduire</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <h3>📌 Cas de violations et leurs conséquences</h3>
+
+                <div class="case-study">
+                    <div class="case-study-header">
+                        <div class="case-study-title">🏥 Hôpital : fuite de données médicales</div>
+                        <div class="case-study-tag">800 000 €</div>
+                    </div>
+                    <div class="case-study-content">
+                        <div class="case-study-item">
+                            <h5>Les faits</h5>
+                            <p>Données de patients accessibles sur internet suite à une mauvaise configuration serveur</p>
+                        </div>
+                        <div class="case-study-item">
+                            <h5>La cause</h5>
+                            <p>Absence de contrôle de sécurité après une mise à jour</p>
+                        </div>
+                        <div class="case-study-item">
+                            <h5>La leçon</h5>
+                            <p>Toujours tester la sécurité après chaque modification technique</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <div class="case-study-header">
+                        <div class="case-study-title">🏢 Entreprise : email au mauvais destinataire</div>
+                        <div class="case-study-tag">Notification CNIL</div>
+                    </div>
+                    <div class="case-study-content">
+                        <div class="case-study-item">
+                            <h5>Les faits</h5>
+                            <p>Fichier Excel avec données salariales envoyé à un fournisseur externe</p>
+                        </div>
+                        <div class="case-study-item">
+                            <h5>La cause</h5>
+                            <p>Auto-complétion de l'adresse email et précipitation</p>
+                        </div>
+                        <div class="case-study-item">
+                            <h5>La leçon</h5>
+                            <p>Toujours vérifier les destinataires, utiliser le délai d'envoi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <div class="case-study-header">
+                        <div class="case-study-title">🛒 E-commerce : conservation excessive</div>
+                        <div class="case-study-tag">2,3 M€</div>
+                    </div>
+                    <div class="case-study-content">
+                        <div class="case-study-item">
+                            <h5>Les faits</h5>
+                            <p>Conservation des données clients pendant 10 ans sans justification</p>
+                        </div>
+                        <div class="case-study-item">
+                            <h5>La cause</h5>
+                            <p>Absence de politique de purge des données</p>
+                        </div>
+                        <div class="case-study-item">
+                            <h5>La leçon</h5>
+                            <p>Définir et appliquer des durées de conservation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📌 Bonnes pratiques quotidiennes</h3>
+                <div class="principes-grid">
+                    <div class="principe-card">
+                        <h4>📧 Emails</h4>
+                        <p>Vérifiez les destinataires, utilisez le champ CCI pour les envois groupés, ne transmettez pas de données sensibles non chiffrées.</p>
+                    </div>
+                    <div class="principe-card">
+                        <h4>🖥️ Poste de travail</h4>
+                        <p>Verrouillez votre session, ne laissez pas de documents sensibles visibles, rangez les dossiers papier dans des armoires fermées.</p>
+                    </div>
+                    <div class="principe-card">
+                        <h4>📱 Mobilité</h4>
+                        <p>Attention aux regards indiscrets, ne travaillez pas sur des données sensibles dans les transports, sécurisez vos appareils mobiles.</p>
+                    </div>
+                    <div class="principe-card">
+                        <h4>🗑️ Destruction</h4>
+                        <p>Utilisez la déchiqueteuse pour les documents papier, effacez correctement les supports numériques avant de les jeter.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Les 7 Péchés Capitaux -->
+        <section id="peches" class="peches-section">
+            <h2>🔥 Les 7 Péchés Capitaux du RGPD</h2>
+            <p>Une approche ludique pour retenir les comportements à éviter. Reconnaissez-vous un collègue ?</p>
+
+            <div class="peches-grid">
+                <div class="peche-card">
+                    <div class="peche-header">
+                        <div class="peche-emoji">🍔</div>
+                        <div class="peche-info">
+                            <h4>Le Collecteur</h4>
+                            <span>Gourmandise</span>
+                        </div>
+                    </div>
+                    <div class="peche-phrase">"On prend TOUT, on triera plus tard !"</div>
+                    <div class="peche-stat">
+                        <span>67%</span>
+                        <div class="peche-stat-bar"><div class="peche-stat-fill" style="width: 67%"></div></div>
+                    </div>
+                </div>
+
+                <div class="peche-card">
+                    <div class="peche-header">
+                        <div class="peche-emoji">🏦</div>
+                        <div class="peche-info">
+                            <h4>L'Accumulateur</h4>
+                            <span>Avarice</span>
+                        </div>
+                    </div>
+                    <div class="peche-phrase">"SUPPRIMER ?! Et si on en a besoin dans 50 ans ?!"</div>
+                    <div class="peche-stat">
+                        <span>85%</span>
+                        <div class="peche-stat-bar"><div class="peche-stat-fill" style="width: 85%"></div></div>
+                    </div>
+                </div>
+
+                <div class="peche-card">
+                    <div class="peche-header">
+                        <div class="peche-emoji">😴</div>
+                        <div class="peche-info">
+                            <h4>Le Négligent</h4>
+                            <span>Paresse</span>
+                        </div>
+                    </div>
+                    <div class="peche-phrase">"Mot de passe ? Bah... 'azerty', c'est efficace non ?"</div>
+                    <div class="peche-stat">
+                        <span>81%</span>
+                        <div class="peche-stat-bar"><div class="peche-stat-fill" style="width: 81%"></div></div>
+                    </div>
+                </div>
+
+                <div class="peche-card">
+                    <div class="peche-header">
+                        <div class="peche-emoji">👑</div>
+                        <div class="peche-info">
+                            <h4>L'Intouchable</h4>
+                            <span>Orgueil</span>
+                        </div>
+                    </div>
+                    <div class="peche-phrase">"Le RGPD c'est pour les petits, moi je suis manager."</div>
+                    <div class="peche-stat">
+                        <span>60%</span>
+                        <div class="peche-stat-bar"><div class="peche-stat-fill" style="width: 60%"></div></div>
+                    </div>
+                </div>
+
+                <div class="peche-card">
+                    <div class="peche-header">
+                        <div class="peche-emoji">👀</div>
+                        <div class="peche-info">
+                            <h4>Le Curieux</h4>
+                            <span>Envie</span>
+                        </div>
+                    </div>
+                    <div class="peche-phrase">"Je regarde juste, je touche à rien hein..."</div>
+                    <div class="peche-stat">
+                        <span>23%</span>
+                        <div class="peche-stat-bar"><div class="peche-stat-fill" style="width: 23%"></div></div>
+                    </div>
+                </div>
+
+                <div class="peche-card">
+                    <div class="peche-header">
+                        <div class="peche-emoji">😤</div>
+                        <div class="peche-info">
+                            <h4>L'Impulsif</h4>
+                            <span>Colère</span>
+                        </div>
+                    </div>
+                    <div class="peche-phrase">"PAS LE TEMPS DE VÉRIFIER, J'ENVOIE !!!"</div>
+                    <div class="peche-stat">
+                        <span>58%</span>
+                        <div class="peche-stat-bar"><div class="peche-stat-fill" style="width: 58%"></div></div>
+                    </div>
+                </div>
+
+                <div class="peche-card">
+                    <div class="peche-header">
+                        <div class="peche-emoji">🗣️</div>
+                        <div class="peche-info">
+                            <h4>Le Bavard</h4>
+                            <span>Luxure</span>
+                        </div>
+                    </div>
+                    <div class="peche-phrase">"Bon, c'est entre nous hein... Tu sais pas quoi ?!"</div>
+                    <div class="peche-stat">
+                        <span>52%</span>
+                        <div class="peche-stat-bar"><div class="peche-stat-fill" style="width: 52%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="quiz-section">
+            <h2>🎯 Quiz : Testez vos connaissances</h2>
+            <p>Êtes-vous prêt à protéger les données personnelles ?</p>
+
+            <div class="quiz-question" data-correct="b">
+                <h4><span>Q1</span> Quel est le délai pour notifier une violation de données à la CNIL ?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-value="a">24 heures</div>
+                    <div class="quiz-option" data-value="b">72 heures</div>
+                    <div class="quiz-option" data-value="c">7 jours</div>
+                    <div class="quiz-option" data-value="d">30 jours</div>
+                </div>
+                <div class="quiz-answer">✅ Correct ! Vous avez 72 heures maximum pour notifier la CNIL d'une violation de données personnelles (Article 33 RGPD).</div>
+            </div>
+
+            <div class="quiz-question" data-correct="c">
+                <h4><span>Q2</span> Un collègue vous demande les coordonnées personnelles d'un client "par curiosité". Que faites-vous ?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-value="a">Vous les lui donnez, c'est un collègue</div>
+                    <div class="quiz-option" data-value="b">Vous vérifiez d'abord avec votre manager</div>
+                    <div class="quiz-option" data-value="c">Vous refusez car il n'a pas de besoin professionnel légitime</div>
+                    <div class="quiz-option" data-value="d">Vous lui envoyez par email personnel pour ne pas laisser de trace</div>
+                </div>
+                <div class="quiz-answer">✅ Correct ! Sans besoin professionnel légitime, l'accès aux données personnelles est interdit. C'est le principe du "besoin d'en connaître".</div>
+            </div>
+
+            <div class="quiz-question" data-correct="a">
+                <h4><span>Q3</span> Quelle est l'amende maximale prévue par le RGPD ?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-value="a">20 millions € ou 4% du CA mondial</div>
+                    <div class="quiz-option" data-value="b">10 millions € ou 2% du CA mondial</div>
+                    <div class="quiz-option" data-value="c">5 millions € ou 1% du CA mondial</div>
+                    <div class="quiz-option" data-value="d">1 million € maximum</div>
+                </div>
+                <div class="quiz-answer">✅ Correct ! Les sanctions peuvent aller jusqu'à 20 millions d'euros ou 4% du chiffre d'affaires annuel mondial, le montant le plus élevé étant retenu.</div>
+            </div>
+
+            <div class="quiz-question" data-correct="b">
+                <h4><span>Q4</span> Vous envoyez accidentellement un fichier client au mauvais destinataire. Que devez-vous faire ?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-value="a">Rien, ce n'est pas grave si c'est une erreur</div>
+                    <div class="quiz-option" data-value="b">Signaler immédiatement l'incident au DPO</div>
+                    <div class="quiz-option" data-value="c">Supprimer l'email de votre boîte d'envoi</div>
+                    <div class="quiz-option" data-value="d">Demander au destinataire de supprimer l'email et ne rien dire</div>
+                </div>
+                <div class="quiz-answer">✅ Correct ! Toute violation de données, même involontaire, doit être signalée immédiatement au DPO pour évaluation et éventuelle notification à la CNIL.</div>
+            </div>
+
+            <div class="quiz-question" data-correct="c">
+                <h4><span>Q5</span> Combien de temps peut-on conserver des CV de candidats non retenus ?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-value="a">Indéfiniment, ça peut servir</div>
+                    <div class="quiz-option" data-value="b">5 ans</div>
+                    <div class="quiz-option" data-value="c">2 ans maximum</div>
+                    <div class="quiz-option" data-value="d">6 mois</div>
+                </div>
+                <div class="quiz-answer">✅ Correct ! La CNIL recommande une conservation maximale de 2 ans pour les CV de candidats non retenus, sauf consentement spécifique pour une durée plus longue.</div>
+            </div>
+        </section>
+
+        <!-- Section 9: Ressources -->
+        <section id="ressources" class="article-section">
+            <div class="section-header">
+                <div class="section-icon">📚</div>
+                <div>
+                    <h2>Ressources pour aller plus loin</h2>
+                    <p>Formation continue et matériel pédagogique</p>
+                </div>
+            </div>
+            <div class="article-content">
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">🎓</div>
+                        <h4>Formation continue</h4>
+                        <p>Participez aux sessions de sensibilisation régulières organisées par le DPO</p>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">📖</div>
+                        <h4>Documentation CNIL</h4>
+                        <p>Guides pratiques, référentiels et recommandations sur cnil.fr</p>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🛠️</div>
+                        <h4>Outils internes</h4>
+                        <p>Registre des traitements, modèles de clauses, procédures internes</p>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">👤</div>
+                        <h4>Votre DPO</h4>
+                        <p>Contactez-le pour toute question sur la protection des données</p>
+                    </div>
+                </div>
+
+                <div class="info-card success" style="margin-top: 30px;">
+                    <div class="info-card-title">🎯 Aide en interne</div>
+                    <p>En cas de doute, ne restez pas seul ! Contactez :</p>
+                    <ul>
+                        <li><strong>Le DPO</strong> : pour toute question RGPD</li>
+                        <li><strong>Le service informatique</strong> : pour les incidents de sécurité</li>
+                        <li><strong>Votre manager</strong> : pour les situations du quotidien</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>🛡️ Un doute ? Une question ?</h3>
+            <p>La protection des données est l'affaire de tous. N'hésitez pas à solliciter votre DPO.</p>
+            <div class="footer-contact">
+                📧 Contactez le DPO : dpo@entreprise.fr
+            </div>
+            <div class="footer-bottom">
+                <p>Guide de sensibilisation RGPD & Loi Informatique et Libertés • © 2025</p>
+                <p>Document à usage interne uniquement</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz functionality
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.quiz-question');
+                const correct = question.dataset.correct;
+                const selected = this.dataset.value;
+                const answer = question.querySelector('.quiz-answer');
+                
+                // Reset all options
+                question.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                // Mark correct/incorrect
+                if (selected === correct) {
+                    this.classList.add('correct');
+                } else {
+                    this.classList.add('incorrect');
+                    question.querySelectorAll('.quiz-option').forEach(opt => {
+                        if (opt.dataset.value === correct) {
+                            opt.classList.add('correct');
+                        }
+                    });
+                }
+                
+                // Show answer
+                answer.classList.add('show');
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
